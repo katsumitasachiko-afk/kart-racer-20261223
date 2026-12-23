@@ -71,9 +71,10 @@ function prepareOutput() {
   if (OUTPUT_ROOT === SOURCE_ROOT) {
     throw new Error('MAKEFUN_OUTPUT_DIR must not be the project source directory.');
   }
-  rmSync(OUTPUT_ROOT, { recursive: true, force: true });
   mkdirSync(OUTPUT_ROOT, { recursive: true, mode: 0o755 });
-  chmodSync(OUTPUT_ROOT, 0o755);
+  for (const name of readdirSync(OUTPUT_ROOT)) {
+    rmSync(join(OUTPUT_ROOT, name), { recursive: true, force: true });
+  }
 }
 
 function copyRequiredFolders() {
